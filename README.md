@@ -160,7 +160,6 @@ All unofficial. None of these is affiliated with Anthropic. The status is what e
 - [rattle-mac](https://github.com/saadfikri/rattle-mac) - A macOS Apple Silicon toolchain that pre-compiles the seven standard-library crates and calls `rattle interface`, `object`, `link` and `cc` directly, bypassing selfbuild.py. Builds a user program in about 1.1 seconds on an M1. Uses the `--baseline` backend and `--unproved` linking; no `-O3`, no `--proved` mode. A `curl | bash` installer downloads the ARM64 compiler binary and the pre-compiled stdlib (140 MB total). Unofficial.
 - [elf-in-browser](https://github.com/mikamika06/elf-in-browser) - A page that runs a static x86-64 Linux executable in an x86-64 emulator compiled to WebAssembly, and shows the file's SHA-256. Its demo runs a Rattle-built program.
 - [rattle-playground](https://github.com/mikamika06/rattle-playground) - A browser playground. **In development**: the repository has a short README and no public instance.
-- [RattleNative/rattle-wasm](https://github.com/RattleNative/rattle-wasm) - A proof-of-concept WebAssembly backend, separate from the project of the same name above, that compiles selected Rattle functions from MIR to `.wasm` modules, with Cloudflare Workers examples. It supports a subset of MIR and rejects the rest; no proof covers its output, which is tested against native builds. Unofficial.
 
 ### Build and packages
 
