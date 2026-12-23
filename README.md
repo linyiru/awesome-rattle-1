@@ -160,6 +160,7 @@ All unofficial. None of these is affiliated with Anthropic. The status is what e
 - [rattle-mac](https://github.com/saadfikri/rattle-mac) - A macOS Apple Silicon toolchain that pre-compiles the seven standard-library crates and calls `rattle interface`, `object`, `link` and `cc` directly, bypassing selfbuild.py. Builds a user program in about 1.1 seconds on an M1. Uses the `--baseline` backend and `--unproved` linking; no `-O3`, no `--proved` mode. A `curl | bash` installer downloads the ARM64 compiler binary and the pre-compiled stdlib (140 MB total). Unofficial.
 - [elf-in-browser](https://github.com/mikamika06/elf-in-browser) - A page that runs a static x86-64 Linux executable in an x86-64 emulator compiled to WebAssembly, and shows the file's SHA-256. Its demo runs a Rattle-built program.
 - [rattle-playground](https://github.com/mikamika06/rattle-playground) - A browser playground. **In development**: the repository has a short README and no public instance.
+- [RattleNative/rattle-wasm](https://github.com/RattleNative/rattle-wasm) - A proof-of-concept WebAssembly backend, separate from the project of the same name above, that compiles selected Rattle functions from MIR to `.wasm` modules, with Cloudflare Workers examples. It supports a subset of MIR and rejects the rest; no proof covers its output, which is tested against native builds. Unofficial.
 
 ### Build and packages
 
@@ -248,6 +249,7 @@ Stars on 20 December 2026, three days after the release.
 - [pocket-snake](https://github.com/Ticklect/pocket-snake) - Snake with its rules in `.rt` files in the Rust dialect. The playable build compiles them with rustc to WebAssembly; its README says the native Rattle build and the proof check are untested.
 - [evenstep](https://github.com/ngomes82/evenstep) - The start of a deterministic 2D physics engine: one step function with a contract, a replay test and a Dockerfile pinned to the upstream commit.
 - [ratshade](https://github.com/ay27/ratshade) - A headless renderer that turns `.obj`, `.ply`, `.stl`, glTF, `.blend` and binary `.fbx` meshes into diagnostic PNGs, in one 1.69 MiB static Linux binary. Its README reports every crate built with proofs on and no axioms, a shader compiler proved to keep the shader's meaning, and renders up to 6 times faster than headless Blender Cycles with up to 85% less peak memory; the renders and file formats are tested, not proved. Unofficial.
+- [Rattle Native](https://github.com/RattleNative/rattle-native) - An experimental framework that compiles TSX screens with a compiler written in Rattle into bundles that a Rust runtime draws as desktop apps, with no JavaScript engine or web view. AnTT proves that replaying the compiler's tree diff gives the target tree; parsing, the Rust runtime, events and drawing are tested. Tested on x86-64 Linux only. Unofficial.
 
 ### Emulators, operating systems and hardware
 
@@ -300,6 +302,7 @@ Stars on 20 December 2026, three days after the release.
 - [qedb](https://github.com/relationalproof/qedb) - An alpha SQL database with a B+ tree, snapshot isolation and a write-ahead log, limited to one table with two 64-bit integer columns. Contracts cover selected parts such as page layout, sum bounds and recovery decisions; the engine as a whole and power-loss safety are not proved. Unofficial.
 - [RattleKV](https://github.com/relationalproof/RattleKV) - An experimental in-memory key-value server for part of Redis's RESP2 protocol, with strings, hashes, sets and lists. Storage operations are proved against the standard library's map model; networking and Redis compatibility are tested against Redis 7.2.4. No persistence or authentication. Unofficial.
 - [rattle-ledger](https://github.com/relationalproof/rattle-ledger) - A feasibility spike of a double-entry ledger kernel with 4 accounts and a journal of 8 entries, held in memory. Its README reports a passing whole-program verdict and proofs that balances always sum to zero and that a rejected entry changes nothing. Unofficial.
+- [rattle-osc7501](https://github.com/RattleNative/rattle-osc7501) - A pre-1.0 library for the Program Status Protocol (OSC 7501), with which command-line programs report progress to a terminal: encoder, decoder, stream scanner and record store. ID and progress parsing, Base64 blocks and record changes have contracts checked with AnTT; the complete parser, writer and scanner are tested, not proved end to end. Unofficial.
 
 ### Science, maths and machine learning
 
