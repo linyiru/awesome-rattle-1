@@ -329,7 +329,7 @@ Stars on 20 December 2026, three days after the release.
 - [beads_rattle](https://github.com/Dicklesworthstone/beads_rattle) - A port of `br`, the Rust port of beads, in which each command is proved in AnTT to compute its spec without a panic, and each spec is tested against `br`'s own output.
 - [formspec](https://github.com/shiqimei/formspec) - A requirements language written in Rattle that makes assumptions explicit, runs scenarios and proves implementations against generated AnTT contracts.
 - [ri-harness](https://github.com/dpraj007/ri-harness) - A rewrite of a coding-agent harness in Rattle. Early: its README says there is no binary yet and the compiler is being bootstrapped in CI.
-- [certus](https://github.com/relationalproof/certus) - A research prototype of a browser runtime for AI agents, over a CLI or MCP, that refuses a click when the page has changed since the agent's snapshot. AnTT checks the click-authorization and network-policy decisions; DNS, TLS, the optional QuickJS scripting and the effects of a click are outside the proofs. Unofficial.
+- [certus](https://github.com/relationalproof/certus) - A research prototype of a browser runtime for AI agents, over a CLI or MCP, that refuses a click whose snapshot is stale or whose node has been replaced; it relies on the caller to report page changes. AnTT checks the click-authorization and network-policy decisions; DNS, TLS, the optional QuickJS scripting and the effects of a click are outside the proofs. Unofficial.
 
 ### Proofs checked with AnTT
 
